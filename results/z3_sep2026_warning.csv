@@ -1,0 +1,5 @@
+model,flooded_squares,caught,missed,false_alarms,recall,precision,average_precision
+A: usual (2024-25 maps),278,35,243,0,0.126,1.0,0.451
+A: season forest,278,42,236,0,0.151,1.0,0.744
+B: elevation only,278,278,0,325,1.0,0.461,0.633
+B: new-place forest,278,277,1,198,0.996,0.583,0.796
