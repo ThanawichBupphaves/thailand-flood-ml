@@ -1,6 +1,6 @@
 # Core packages for this project (Python 3.11).
-# After the environment works, also save the exact versions with:
-#   pip freeze > requirements-lock.txt
+# The exact versions I ran everything with are in requirements-lock.txt.
+# To get exactly my setup: pip install -r requirements-lock.txt
 numpy
 pandas
 pyarrow

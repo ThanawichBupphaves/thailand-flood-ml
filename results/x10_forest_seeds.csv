@@ -1,0 +1,8 @@
+test,reference,lowest,highest,spread
+season 2024,usual,-0.415,-0.335,0.08
+season 2025,usual,-0.391,-0.361,0.03
+season 2026,usual,0.112,0.117,0.004
+region R1,elevation line,0.242,0.257,0.015
+region R2,never flooded,0.254,0.272,0.017
+region R3,elevation line,0.206,0.216,0.011
+region R4,never flooded,0.227,0.266,0.04

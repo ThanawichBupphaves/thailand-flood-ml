@@ -1,0 +1,22 @@
+digraph G {
+  rankdir=TB; nodesep=0.35; ranksep=0.45; bgcolor="white"; pad=0.2;
+  node [shape=box, style="rounded,filled", fontname="Inter", fontsize=12, color="#9a9a9a", fillcolor="#f4f4f4", penwidth=1.1, margin="0.18,0.1"];
+  edge [color="#6b6b6b", penwidth=1.2, arrowsize=0.7];
+
+  M [group=b, fillcolor="#ffffff", color="#0b0b0b", penwidth=1.6, label=<<b>Model table</b><br/>3,974 squares × 3 seasons>];
+
+  T1 [group=a, fillcolor="#dbe9fb", color="#2a78d6", label=<<b>Test 1 · a new season</b><br/>notebook 04<br/>train on 2 seasons → predict the 3rd<br/>(3 tests)>];
+  T2 [group=b, fillcolor="#fde5da", color="#eb6834", label=<<b>Test 2 · a new place</b><br/>notebook 04<br/>train on 3 regions → predict the 4th<br/>(4 tests; squares within 10 km<br/>of the hidden region are left out)>];
+  T3 [group=c, fillcolor="#d6f2e7", color="#1baf7a", label=<<b>Test 3 · the September 2026 floods</b><br/>notebook 08<br/>train on the study area → predict<br/>Bangkok and the east, outside it>];
+
+  C1 [group=a, label=<Scored against the GISTDA maps<br/>must beat <b>usual</b>:<br/>the square's flooding<br/>in the other seasons>];
+  C2 [group=b, label=<Scored against the GISTDA maps<br/>must beat the <b>best simple guess</b>:<br/>never flooded · one constant · elevation>];
+  C3 [group=c, label=<Scored against the 2026 GISTDA maps<br/>must beat both<br/>(the empty 2024–25 maps read two ways)>];
+
+  S [group=b, label=<<b>Stress tests</b> · notebooks 05 and 06<br/>change one thing at a time and check the result still holds:<br/>other models (boosting, a neural network) · wider gaps (25, 50 km)<br/>other region shapes · a fairer flood label · different random seeds>];
+  O [group=b, fillcolor="#ffffff", color="#0b0b0b", penwidth=1.6, label=<<b>Results</b> · uncertainty · what the model learned · limits>];
+
+  M -> T1; M -> T2; M -> T3;
+  T1 -> C1; T2 -> C2; T3 -> C3;
+  C1 -> S; C2 -> S; C3 -> S; S -> O;
+}

@@ -1,8 +1,8 @@
-scheme,fold,network_min,network_max,best_of_ridge_forest
-A season (skill vs usual),2024,-5.874,-1.953,-0.139
-A season (skill vs usual),2025,-1.576,-1.256,-0.339
-A season (skill vs usual),2026,-0.472,-0.045,0.116
-B region (skill vs constant),R1,0.011,0.331,0.285
-B region (skill vs constant),R2,-0.077,0.274,0.667
-B region (skill vs constant),R3,-0.645,0.288,0.276
-B region (skill vs constant),R4,-1.465,-0.422,0.382
+test,reference,passes,passes_per_hidden_region,network_min,network_max,average_of_networks,ridge,forest
+season 2024,usual,113,"[135, 137, 91, 33]",-5.747,-2.245,-3.374,-0.139,-0.415
+season 2025,usual,126,"[75, 150, 107, 145]",-1.989,-0.911,-1.079,-0.339,-0.385
+season 2026,usual,85,"[66, 93, 141, 77]",-0.495,-0.103,-0.208,0.063,0.116
+region R1,elevation line,143,"[143, 140, 148]",0.117,0.272,0.282,0.196,0.257
+region R2,never flooded,107,"[90, 107, 148]",-1.112,-0.369,-0.246,-0.216,0.258
+region R3,elevation line,101,"[150, 101, 41]",-2.444,-0.138,-0.155,0.044,0.209
+region R4,never flooded,150,"[150, 150, 41]",-3.207,-0.02,-0.408,-0.122,0.235

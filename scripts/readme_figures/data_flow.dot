@@ -1,0 +1,25 @@
+digraph G {
+  rankdir=LR; newrank=true; nodesep=0.25; ranksep=0.55; bgcolor="white"; pad=0.2;
+  node [shape=box, style="rounded,filled", fontname="Inter", fontsize=12, color="#9a9a9a", fillcolor="#f4f4f4", penwidth=1.1, margin="0.16,0.08"];
+  edge [color="#6b6b6b", penwidth=1.2, arrowsize=0.7, fontname="Inter", fontsize=10, fontcolor="#52514e"];
+
+  A [label=<<b>GISTDA flood maps</b><br/>236 satellite passes>];
+  W [label=<<b>Permanent water</b><br/>JRC>];
+  R [label=<<b>Daily rain</b><br/>CHIRPS>];
+  H [label=<<b>Rivers and basins</b><br/>HydroSHEDS>];
+  T [label=<<b>Elevation</b><br/>Copernicus 30 m>];
+
+  L  [fillcolor="#dbe9fb", color="#2a78d6", label=<<b>Label</b> (1 column)<br/>flooded fraction of each 5 km square<br/>0 = dry, 1 = fully underwater<br/>e.g. 0.25 = a quarter of it flooded>];
+  F1 [fillcolor="#fde5da", color="#eb6834", label=<<b>Rain at the square</b><br/>9 inputs>];
+  F2 [fillcolor="#fde5da", color="#eb6834", label=<<b>Rain upstream</b><br/>3 inputs>];
+  F3 [fillcolor="#fde5da", color="#eb6834", label=<<b>Rivers</b><br/>5 inputs>];
+  F4 [fillcolor="#fde5da", color="#eb6834", label=<<b>Terrain</b><br/>6 inputs>];
+
+  M [fillcolor="#ffffff", color="#0b0b0b", penwidth=1.6, label=<<b>Model table</b><br/>11,922 rows<br/>= 3,974 squares × 3 seasons<br/><br/>23 input columns + 1 label>];
+
+  A -> L; W -> L [label="subtract"];
+  R -> F1; R -> F2; H -> F2; H -> F3; T -> F4;
+  L -> M; F1 -> M; F2 -> M; F3 -> M; F4 -> M;
+  {rank=same; A -> W -> R -> H -> T [style=invis]}
+  {rank=same; L -> F1 -> F2 -> F3 -> F4 [style=invis]}
+}

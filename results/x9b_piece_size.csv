@@ -1,0 +1,5 @@
+region,best_simple,skill_vs_best_simple,pieces_25 km,range_25 km,above_zero_25 km,pieces_50 km,range_50 km,above_zero_50 km,pieces_100 km,range_100 km,above_zero_100 km
+R1,elevation,0.257,82,+0.22 to +0.28,yes,31,+0.22 to +0.28,yes,13,+0.21 to +0.28,yes
+R2,never,0.258,52,-0.04 to +0.37,no,16,-0.03 to +0.38,no,5,+0.08 to +0.34,yes
+R3,elevation,0.209,31,+0.14 to +0.35,yes,15,+0.14 to +0.42,yes,7,+0.18 to +0.44,yes
+R4,never,0.235,69,-0.40 to +0.45,no,23,-0.53 to +0.42,no,9,-1.00 to +0.42,no
