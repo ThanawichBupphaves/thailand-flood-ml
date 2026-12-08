@@ -17,7 +17,7 @@ A season,2026,skill: forest,0.11610421474584809,original
 B region,R1,skill: ridge,0.22645698767516886,original
 B region,R1,skill: forest,0.28526733669259785,original
 B region,R2,skill: ridge,0.455023461255036,original
-B region,R2,skill: forest,0.6672155481211751,original
+B region,R2,skill: forest,0.667215548121175,original
 B region,R3,skill: ridge,0.12606769895772207,original
 B region,R3,skill: forest,0.276165371001877,original
 B region,R4,skill: ridge,0.0947229830700157,original
@@ -63,7 +63,7 @@ A season,2026,skill: forest,0.059750871211409984,fair (8 looks)
 B region,R1,skill: ridge,0.17156525703183467,fair (8 looks)
 B region,R1,skill: forest,0.24921125137665168,fair (8 looks)
 B region,R2,skill: ridge,0.4333930083892201,fair (8 looks)
-B region,R2,skill: forest,0.6580456436605442,fair (8 looks)
+B region,R2,skill: forest,0.658045643660544,fair (8 looks)
 B region,R3,skill: ridge,0.11947480106690578,fair (8 looks)
 B region,R3,skill: forest,0.2680704150720763,fair (8 looks)
 B region,R4,skill: ridge,0.1069560218133111,fair (8 looks)
