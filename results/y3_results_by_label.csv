@@ -3,7 +3,7 @@ A season,2024,RMSE of usual,0.05011118320228092,original
 A season,2024,RMSE of never flooded,0.10752512745737955,original
 A season,2024,skill: usual x one number,-0.05665604111338185,original
 A season,2024,skill: ridge,-0.1385372049156144,original
-A season,2024,skill: forest,-0.41504869982087067,original
+A season,2024,skill: forest,-0.4150486998208711,original
 A season,2025,RMSE of usual,0.054655447962190004,original
 A season,2025,RMSE of never flooded,0.12360213886400355,original
 A season,2025,skill: usual x one number,-0.44248388325627075,original
@@ -17,7 +17,7 @@ A season,2026,skill: forest,0.11610421474584809,original
 B region,R1,skill: ridge,0.22645698767516886,original
 B region,R1,skill: forest,0.28526733669259785,original
 B region,R2,skill: ridge,0.455023461255036,original
-B region,R2,skill: forest,0.667215548121175,original
+B region,R2,skill: forest,0.6672155481211751,original
 B region,R3,skill: ridge,0.12606769895772207,original
 B region,R3,skill: forest,0.276165371001877,original
 B region,R4,skill: ridge,0.0947229830700157,original
