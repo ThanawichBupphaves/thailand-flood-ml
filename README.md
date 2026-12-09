@@ -4,7 +4,7 @@
 
 Paper: [`paper/Bupphaves_Thailand_flood_paper.pdf`](paper/)
 
-**Reading order for the notebooks:** start with [04 · main analysis](notebooks/04_main_analysis.ipynb), which holds both main results. Then [05 · stress tests](notebooks/05_stress_tests_and_extensions.ipynb) and [08 · the September 2026 floods](notebooks/08_september_2026_floods.ipynb). [06](notebooks/06_fair_label.ipynb) checks the flood label, [07](notebooks/07_paper_figures.ipynb) makes the figures, and [00 to 03](notebooks/) download the data and build the label and inputs.
+**Reading order for the notebooks:** start with [04 · main analysis](notebooks/04_main_analysis.ipynb), which holds both main results. Then [08 · the September 2026 floods](notebooks/08_september_2026_floods.ipynb), which tests the same ideas outside the study area, and [05 · stress tests](notebooks/05_stress_tests_and_extensions.ipynb), which tries to break the main results. [06](notebooks/06_fair_label.ipynb) checks the flood label, [07](notebooks/07_paper_figures.ipynb) makes the figures, and [00 to 03](notebooks/) download the data and build the label and inputs.
 
 ---
 

@@ -18,11 +18,11 @@ Region hold-out: forest skill vs the best simple guess,R1 / R2 / R3 / R4,main re
 ,,boosting with physics constraints,+0.31 / +0.28 / +0.19 / +0.30
 ,,"small neural network, 5 random starts (lowest to highest)",+0.12 to +0.27 / -1.11 to -0.37 / -2.44 to -0.14 / -3.21 to -0.02
 ,,"small neural network, average of the 5",+0.28 / -0.25 / -0.15 / -0.41
-Region hold-out: forest skill vs one constant,R1 / R2 / R3 / R4,"same test, weaker reference (for the rows below)",+0.29 / +0.67 / +0.28 / +0.38
-,,"10 km gap, one fixed forest setting (reference for the next three rows)",+0.33 / +0.67 / +0.28 / +0.38
-,,25 km gap,+0.33 / +0.69 / +0.29 / +0.43
-,,50 km gap,+0.33 / +0.74 / +0.33 / +0.44
-,,regions drawn by k-means instead of basins (K1 to K4),+0.41 / +0.26 / +0.45 / +0.43
+,,"10 km gap, one fixed forest setting (reference for the next three rows)",+0.30 / +0.26 / +0.21 / +0.23
+,,25 km gap,+0.30 / +0.26 / +0.21 / +0.27
+,,50 km gap,+0.28 / +0.21 / +0.20 / +0.21
+,,regions drawn by k-means instead of basins (K1 to K4),+0.35 / +0.18 / +0.37 / +0.01
+Region hold-out: forest skill vs one constant,R1 / R2 / R3 / R4,"same test, weaker reference (for the row below)",+0.29 / +0.67 / +0.28 / +0.38
 ,,equal-coverage label (5 looks),+0.20 / +0.64 / +0.23 / +0.37
 Random split instead of region hold-out,forest RMSE,random 5-fold / region hold-out,0.060 / 0.092
 Worst-case bound (90th percentile),2024 / 2025 / 2026,share of flooded squares above it (10% if honest),29% / 53% / 40%
