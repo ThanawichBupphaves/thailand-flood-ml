@@ -2,7 +2,9 @@
 
 **Thanawich (Ice) Bupphaves** · CLMT 5120 Machine Learning and AI for Climate Science and Solutions · Columbia University · Fall 2026
 
-Paper: [`paper/Bupphaves_Thailand_flood_paper.pdf`](paper/) · Start with: [`notebooks/04_main_analysis.ipynb`](notebooks/04_main_analysis.ipynb)
+Paper: [`paper/Bupphaves_Thailand_flood_paper.pdf`](paper/)
+
+**Reading order for the notebooks:** start with [04 · main analysis](notebooks/04_main_analysis.ipynb), which holds both main results. Then [05 · stress tests](notebooks/05_stress_tests_and_extensions.ipynb) and [08 · the September 2026 floods](notebooks/08_september_2026_floods.ipynb). [06](notebooks/06_fair_label.ipynb) checks the flood label, [07](notebooks/07_paper_figures.ipynb) makes the figures, and [00 to 03](notebooks/) download the data and build the label and inputs.
 
 ---
 
@@ -47,7 +49,7 @@ The second question matters because the satellite flood maps I use cover only ab
 
 **What I found:**
 
-- **A new season: no.** With only three seasons of flood maps, a square's own flood history beat every model I tried. In 2026 the models did look slightly better, but only because 2026 flooded a bit less overall and the models had learned to predict a little less than usual everywhere. Simply taking the old flood maps and scaling them down by 10% does just as well, so the rain and terrain inputs added nothing.
+- **A new season: no.** With only three seasons of flood maps, a square's own flood history beat every model I tried. In 2026, a season that flooded less than usual, the models did look slightly better. But simply taking the old flood maps and scaling them down by 10% does just as well, so the rain and terrain inputs added nothing that one number couldn't.
 - **A new place: a qualified yes.** I split the study area into four regions along river-basin lines (map below). Each time I trained on three regions and tested on the fourth, a random forest beat the best simple guess. The gain is modest, and it is statistically clear in two of the four regions.
 - **The September 2026 floods: history couldn't have warned, terrain partly could.** Bangkok and the east are outside the study area, so I tested them separately (notebook 08). A model built on flood history predicted almost nothing, because the 2024 and 2025 maps show no floods there. A model built on terrain and rivers pointed to the eastern flood zone well, but also predicted heavy flooding in Bangkok, where the maps show almost none. Satellites did pass over Bangkok right after the storms, yet the maps show flooding only in its eastern farmland, nothing in the inner city where the news reported floods. So the maps most likely miss city flooding: radar struggles to see water between buildings, and street flooding drains within a day or two.
 
@@ -56,6 +58,10 @@ Negative results are part of the answer here: knowing that three seasons are not
 ![Map of Thailand showing the study area in four colours, one per test region, with the rest of Thailand in grey and the places hit hardest in September 2026 marked in red](figures/study_area_map.png)
 
 The coloured squares are the only places the models were trained on. Grey parts of Thailand, including Bangkok, the east and the whole south, were never used for training. Bangkok and the east (red crosses) are tested separately in notebook 08.
+
+The rivers named in this README are shown below. The central plain (R1) is the Chao Phraya basin, fed by the Ping and the Nan from the north; the northeast drains through the Chi and the Mun into the Mekong, which forms the border with Laos.
+
+<img src="figures/readme_rivers_map.png" alt="Map of Thailand's big rivers, from HydroRIVERS, with the study area shaded in light blue" width="560">
 
 ---
 
@@ -233,7 +239,7 @@ The reference always follows one rule: **the best guess I could make without the
 | 2025 | **0.055** | ridge 0.063 | −0.34 |
 | 2026 | 0.072 | **forest 0.067** | +0.12 |
 
-In 2024 and 2025 nothing beats usual. In 2026 the forest wins, but simply scaling usual down by one number learned from the training seasons (×0.90) does exactly as well (+0.12). So the models learned a general habit of predicting a bit less than usual, not how rain shapes a season.
+In 2024 and 2025 nothing beats usual. In 2026 the forest wins, but simply scaling usual down by one number learned from the training seasons (×0.90) does exactly as well (+0.12). The forest's small gain came from moving some water to the right places (notebook 05, Step 2), but a single number that knows nothing about rain matches it, so I can't claim the models learned how rain shapes a season.
 
 There is also a climate reason. 2024 was a neutral year, 2025 turned towards La Niña, and 2026 had a very strong El Niño. When 2026 was held out, the models had to predict an El Niño season after training on two seasons without one.
 
@@ -283,7 +289,7 @@ Bangkok and the east are outside the study area, so I tested them separately: 92
 ![Observed 2026 flooding around Bangkok and the east, next to the two models' predictions](figures/fig_sep2026_zone.png)
 
 - **Flood history could not have warned about it.** With no floods on the 2024 and 2025 maps, the season model predicted almost nothing, even though September 2026 was far wetter there (the wettest 3 days: about 139 mm against 85 mm in the earlier years).
-- **Terrain and rivers pointed to the right places in the east.** In the eastern provinces, where most of the flooding was, the new-place forest matched the observed amount closely (0.112 against 0.103) and beat the best simple guess clearly (skill +0.70, 95% range +0.32 to +0.76).
+- **Terrain and rivers pointed to the right places in the east.** In the eastern provinces, where most of the flooding was, the new-place forest matched the observed amount closely (0.112 against 0.103) and beat the best simple guess clearly (skill +0.70, 95% range +0.32 to +0.76). This doesn't depend on the model having seen 2026 elsewhere: trained on 2024 and 2025 only, it still scores +0.68 there (95% range +0.23 to +0.78).
 - **But it also flagged Bangkok and the low delta around it, which the maps show as almost dry** (Bangkok observed 0.011, predicted 0.31). I checked whether the satellites simply looked on the wrong days. They didn't: GISTDA mapped flooding in Bangkok on 27 September and in nine more passes between 2 and 20 October, right after the storms. But every flooded sub-district on those maps is at least 18 km from the city centre, most of them 25 to 43 km out in the eastern farmland, and none closer in, while the news reported flooded streets and markets in inner districts such as Bang Kapi. So for the city itself the maps, not the model, are most likely wrong: radar struggles to see water between buildings, and street flooding drains within a day or two, before two passes see it. Bangkok's dikes and pumps, which help that water drain fast, and a delta lower than almost any land in the training data, probably add to the gap.
 
 So a terrain-based model could have pointed to the eastern flood zone that had no flood history at all, but it can't tell where people manage the water, and it would raise many false alarms there.
@@ -349,7 +355,7 @@ All downloads were frozen on **14 November 2026**; the exact file lists are in `
 
 ## 7. The notebooks
 
-Run them in order. Each one starts with a short explanation of what it does and why, and every result has a note on what to look for.
+To rerun everything, go in number order, since each notebook uses what the earlier ones saved. To read them, the order at the top of this README is quicker. Each notebook explains what it does and why as it goes, and after each result says what the numbers mean.
 
 | # | Notebook | Input | What happens | Output | What it showed |
 |---|---|---|---|---|---|
@@ -360,7 +366,7 @@ Run them in order. Each one starts with a short explanation of what it does and 
 | **04** | **`04_main_analysis`** | `model_table.parquet` | Baselines; season and region hold-out; tuned ridge and random forest; 95% ranges from 50 km pieces of the map; flood/no-flood events; what the model learned | `results/`, `figures/` | **Both main results above**, plus the random-split demo (0.060 vs 0.092) |
 | 05 | `05_stress_tests_and_extensions` | `model_table.parquet` | Tries to break the main results: matched history, what the 2026 gain is made of, other region maps and wider gaps, region error bars and the size of the map pieces behind them; then gradient boosting, a warning classifier, uncertainty bands, an "unusual weather" check, a small neural network stopped by region, and the forest with five random starts | `results/x1…x10` | Every main conclusion held. Uncertainty learned on two seasons does not carry over to a third. 20–62% of test squares had rain unlike anything in training |
 | 06 | `06_fair_label` | Flood maps, labels | Rebuilds the label as if every cell had been photographed exactly 5 times, then reruns the key results | `data_small/labels_equalised.parquet`, `results/y1…y4` | Uneven satellite coverage does not change the conclusions |
-| 07 | `07_paper_figures` | Saved results | Makes the six figures and two tables for the paper, plus the two README maps. No new analysis | `figures/paper_fig*.png`, `figures/study_area_map.png`, `figures/readme_r1_pieces.png`, `results/paper_table*.csv` | Paper figures |
+| 07 | `07_paper_figures` | Saved results | Makes the six figures and two tables for the paper, plus the three README maps. No new analysis | `figures/paper_fig*.png`, `figures/study_area_map.png`, `figures/readme_rivers_map.png`, `figures/readme_r1_pieces.png`, `results/paper_table*.csv` | Paper figures |
 | 08 | `08_september_2026_floods` | Flood counts and inputs on `/data9`, `model_table.parquet` | Tests Bangkok and the east, outside the study area, for 2026: a new place (no history, also a strict version with no 2026 data in training) and a new season (empty 2024–25 maps read as dry); checks which satellite passes looked at Bangkok after the storms | `results/z1…z5`, `figures/fig_sep2026_zone.png` | History could not have warned; terrain pointed to the eastern flood zone, but also flagged Bangkok and the delta, which the maps show as dry |
 
 ---
