@@ -1,3 +1,3 @@
 scenario,reference,observed_mean,model_mean,forest_skill,range
-B: new place (2026 maps only),best simple guess (elevation),0.102,0.183,0.048,-2.05 to +0.54
 A: new season (empty maps = dry),usual (2024-25 maps),0.102,0.017,0.058,-
+B: new place (2026 maps only),best simple guess (elevation),0.102,0.183,0.048,-2.05 to +0.54
